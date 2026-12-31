@@ -1,12 +1,14 @@
-"""Script to fix MongoDB indexes."""
+"""Script to fix MongoDB indexes. Run from the project root: python -m scripts.fix_indexes"""
 import asyncio
-from backend.database import motor_client, DATABASE_NAME, MONGODB_URL
+from app.config.config import get_settings
+from app.infra.db.session import motor_client
 
 async def fix_indexes():
     """Drop old indexes and recreate them properly."""
-    print(f"Connecting to MongoDB at {MONGODB_URL}")
+    database_name = get_settings().database_name
+    print(f"Connecting to MongoDB database {database_name}")
 
-    db = motor_client[DATABASE_NAME]
+    db = motor_client[database_name]
 
     try:
         # Drop all indexes from knowledge_base collection (except _id)
