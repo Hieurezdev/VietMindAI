@@ -3,7 +3,8 @@ from typing import List, Dict, Optional
 from datetime import datetime, timedelta
 import uuid
 from langchain_core.messages import HumanMessage, AIMessage, BaseMessage
-from backend.database import async_db, ChatSessionModel, ChatMessageModel
+from app.core.domain.entities import ChatMessageModel, ChatSessionModel
+from app.infra.db.session import async_db
 
 
 class ChatMemoryManager:

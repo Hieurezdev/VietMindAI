@@ -22,4 +22,5 @@ dependencies = [
     "google-api-python-client>=2.149.0",
     "pydantic>=2.0.0",
     "openai>=2.14.0",
+    "pydantic-settings>=2.12.0",
 ]
